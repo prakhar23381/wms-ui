@@ -8,9 +8,9 @@ inspect occupancy and a 7-day history dashboard. Admins manage users.
 |---|---|
 | UI repository | https://github.com/prakhar23381/wms-ui |
 | API repository (setup README) | https://github.com/prakhar23381/wms-api — [API README](https://github.com/prakhar23381/wms-api#readme) |
-| Hosted UI | HOSTED_UI_URL |
-| Hosted UI login | HOSTED_UI_URL/login |
-| Hosted API | HOSTED_API_URL (health: HOSTED_API_URL/health/) |
+| Hosted UI | https://wms-ui-rose.vercel.app |
+| Hosted UI login | https://wms-ui-rose.vercel.app/login |
+| Hosted API | https://wms-api-fys9.onrender.com (health: https://wms-api-fys9.onrender.com/health/) |
 | Design notes | [DESIGN.md](DESIGN.md) |
 | AI usage | [AI_USAGE.md](AI_USAGE.md) |
 
