@@ -43,6 +43,8 @@
   used accordingly.
 - Login throttling was raised (configurable through `LOGIN_THROTTLE_RATE`) so the evaluator's suite, which logs in many
   times, isn't rate-limited.
+- The first Vercel deploy passed the API URL with the CLI's `--build-env` flag, but Vercel's remote build didn't use it, so the hosted bundle called `127.0.0.1:8000`. This was found by a scripted browser check of the hosted login page, which showed the failed request. It was fixed by setting `VITE_API_BASE_URL` as a Vercel project environment variable and redeploying. The re-check showed the hosted UI reaching the hosted API (401 for a deliberately wrong password).
+- Invalid logins originally returned 403, DRF's default when no authentication scheme is advertised. They were changed to 401 `invalid_credentials`.
 - Two leftover no-op lines in the user serializer were removed during review.
 
 ## Remaining uncertainty

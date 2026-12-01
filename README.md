@@ -94,6 +94,11 @@ The JSON report from the last run is committed at [`test-results/results.json`](
 Known test gaps: the tests don't cover concurrent-write races (these are covered by DB constraints and described in DESIGN.md), the
 admin set-password flow, role re-assignment, cold-start behaviour of the hosted API, or browsers other than Chromium.
 
+## Deployment
+
+- **API:** Render free web service from `wms-api` (`render.yaml`; `build.sh` runs migrate + `seed_demo` on every deploy) with a Neon free Postgres `DATABASE_URL`. `CORS_ALLOWED_ORIGINS` is set to the Vercel origin. Hosted demo passwords are Render secrets only.
+- **UI:** Vercel (Vite preset, `vercel.json` SPA rewrite). The project environment variable `VITE_API_BASE_URL=https://wms-api-fys9.onrender.com` is read at **build time**, so changing it requires a redeploy.
+
 ## Known limitations
 
 - **Free-tier hosting:** the Render API sleeps after about 15 minutes idle, and the first request can take about 50 s. The UI shows a
