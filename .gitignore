@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+playwright-report
+blob-report
+test-results/*
+!test-results/results.json
+.DS_Store
+*.log
+playwright-artifacts
